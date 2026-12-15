@@ -23,7 +23,12 @@ export default async function MediaCoveragePage() {
   );
 
   if (error) {
-    throw new Error("Failed to load Galleries");
+    return (
+      <NoData
+        heading="Media coverage unavailable"
+        para={error}
+      />
+    );
   }
 
   const mediaData = (data as MediaCoverageInterface)?.data ?? {
