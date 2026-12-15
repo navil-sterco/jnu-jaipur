@@ -9,6 +9,8 @@ export default function PageError({
         window.location.reload()
     }
 
+    
+
     return (
         <div className="error_page">
             <div className="container">
