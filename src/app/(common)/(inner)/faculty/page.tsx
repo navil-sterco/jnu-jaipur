@@ -1,4 +1,5 @@
 import FacultyGrid from "@/components/faculty/FacultyGrid";
+import NoData from "@/components/ui/NoData";
 import apiFetch from "@/lib/api";
 
 export default async function FacultyList(){
@@ -14,6 +15,15 @@ export default async function FacultyList(){
         const {data, error} = await apiFetch(`faculty?${query.toString()}`);
         if(error) throw new Error("Failed to load more faculty");
         return data.data;
+    }
+
+    if (error || !data?.data) {
+        return (
+            <NoData
+                heading="Faculty data unavailable"
+                para={error ?? "Please check back soon."}
+            />
+        );
     }
 
     const facultyData = data.data;
